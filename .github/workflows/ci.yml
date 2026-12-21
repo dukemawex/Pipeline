@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  worker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+      - name: Install workspaces
+        run: bun run install-all
+      - name: Typecheck
+        run: bunx nx run worker:typecheck
+      - name: Test
+        run: bunx nx run worker:test
+      - name: Workflow rules
+        run: bunx nx run worker:semgrep
