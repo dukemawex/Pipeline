@@ -46,7 +46,7 @@ Start `idea-to-product` manually from Studio or Vibe with one JSON object:
 
 `target_repository` must name an existing GitHub repository. `space_sdk` accepts `static`, `gradio`, `streamlit`, or `docker`. Models are limited to `mistral-large-latest`, `mistral-medium-latest`, and `mistral-small-latest`.
 
-Generated prototypes must include `README.md`, `decisions.md`, `v2-features.md`, tests under a `tests` directory, and the entry file required by the selected Space SDK. File paths, content budgets, source URLs, and branch names are validated.
+Generated prototypes must include `README.md`, `decisions.md`, `v2-features.md`, tests under a `tests` or `__tests__` directory, and the entry file required by the selected Space SDK. File paths, content budgets, source URLs, and branch names are validated.
 
 ## Local development
 

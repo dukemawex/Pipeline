@@ -88,6 +88,12 @@ def test_prototype_requires_sdk_entrypoint_and_tests() -> None:
     ]
     with pytest.raises(ValueError, match="tests"):
         prototype.validate_for_sdk("static")
+    prototype.files.append(
+        GeneratedFile(
+            path="__tests__/test_app.py", content="def test_app():\n    assert True\n"
+        )
+    )
+    prototype.validate_for_sdk("static")
 
 
 async def test_research_stage_combines_connector_context(

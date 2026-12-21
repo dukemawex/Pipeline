@@ -151,8 +151,11 @@ class PrototypeArtifact(BaseModel):
             raise ValueError(
                 f"prototype is missing required files: {', '.join(missing)}"
             )
-        if not any(path.startswith("tests/") or "/tests/" in path for path in paths):
-            raise ValueError("prototype must include tests under a tests directory")
+        if not any(
+            any(part in {"tests", "__tests__"} for part in PurePosixPath(path).parts)
+            for path in paths
+        ):
+            raise ValueError("prototype must include tests under tests or __tests__")
 
 
 class GitHubPublishResult(BaseModel):
